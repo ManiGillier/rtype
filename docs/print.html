@@ -1,183 +1,95 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light" dir="ltr">
+<html lang="en">
     <head>
-        <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
         <title>R-Type documentation</title>
-        <meta name="robots" content="noindex">
-
-
-        <!-- Custom HTML head -->
-        
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon.svg">
+        <base href="">
+
+        <link rel="stylesheet" href="book.css">
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css">
+        <link href="https://fonts.googleapis.com/css?family=Source+Code+Pro:500" rel="stylesheet" type="text/css">
+
         <link rel="shortcut icon" href="favicon.png">
-        <link rel="stylesheet" href="css/variables.css">
-        <link rel="stylesheet" href="css/general.css">
-        <link rel="stylesheet" href="css/chrome.css">
-        <link rel="stylesheet" href="css/print.css" media="print">
 
-        <!-- Fonts -->
-        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
-        <link rel="stylesheet" href="fonts/fonts.css">
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
 
-        <!-- Highlight.js Stylesheets -->
         <link rel="stylesheet" href="highlight.css">
         <link rel="stylesheet" href="tomorrow-night.css">
         <link rel="stylesheet" href="ayu-highlight.css">
 
-        <!-- Custom theme stylesheets -->
+        <!-- Custom theme -->
+        
+
+        
+
+        <!-- Fetch Clipboard.js from CDN but have a local fallback -->
+        <script src="https://cdn.jsdelivr.net/clipboard.js/1.6.1/clipboard.min.js"></script>
+        <script>
+            if (typeof Clipboard == 'undefined') {
+                document.write(unescape("%3Cscript src='clipboard.min.js'%3E%3C/script%3E"));
+            }
+        </script>
+
+        <!-- Fetch JQuery from CDN but have a local fallback -->
+        <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+        <script>
+            if (typeof jQuery == 'undefined') {
+                document.write(unescape("%3Cscript src='jquery.js'%3E%3C/script%3E"));
+            }
+        </script>
+
+        <!-- Fetch store.js from local - TODO add CDN when 2.x.x is available on cdnjs -->
+        <script src="store.js"></script>
 
     </head>
-    <body class="sidebar-visible no-js">
-    <div id="body-container">
-        <!-- Provide site root to javascript -->
-        <script>
-            var path_to_root = "";
-            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
-        </script>
-
-        <!-- Work around some values being stored in localStorage wrapped in quotes -->
-        <script>
-            try {
-                var theme = localStorage.getItem('mdbook-theme');
-                var sidebar = localStorage.getItem('mdbook-sidebar');
-
-                if (theme.startsWith('"') && theme.endsWith('"')) {
-                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
-                }
-
-                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
-                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
-                }
-            } catch (e) { }
-        </script>
-
+    <body class="light">
         <!-- Set the theme before any content is loaded, prevents flash -->
-        <script>
-            var theme;
-            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
-            if (theme === null || theme === undefined) { theme = default_theme; }
-            var html = document.querySelector('html');
-            html.classList.remove('light')
-            html.classList.add(theme);
-            var body = document.querySelector('body');
-            body.classList.remove('no-js')
-            body.classList.add('js');
+        <script type="text/javascript">
+            var theme = store.get('mdbook-theme');
+            if (theme === null || theme === undefined) { theme = 'light'; }
+            $('body').removeClass().addClass(theme);
         </script>
-
-        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
-        <script>
-            var body = document.querySelector('body');
-            var sidebar = null;
-            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
-            if (document.body.clientWidth >= 1080) {
-                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
-                sidebar = sidebar || 'visible';
-            } else {
-                sidebar = 'hidden';
-            }
-            sidebar_toggle.checked = sidebar === 'visible';
-            body.classList.remove('sidebar-visible');
-            body.classList.add("sidebar-" + sidebar);
+        <script type="text/javascript">
+            var sidebar = store.get('mdbook-sidebar');
+            if (sidebar === "hidden") { $("html").addClass("sidebar-hidden") }
+            else if (sidebar === "visible") { $("html").addClass("sidebar-visible") }
         </script>
 
-        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
-            <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded affix "><a href="../../index.html">Introduction</a></li><li class="chapter-item expanded "><a href="build.html"><strong aria-hidden="true">1.</strong> Build Project</a></li><li class="chapter-item expanded "><a href="client/index.html"><strong aria-hidden="true">2.</strong> Client</a></li><li class="chapter-item expanded "><a href="server/index.html"><strong aria-hidden="true">3.</strong> Server</a></li><li class="chapter-item expanded "><a href="ecs.html"><strong aria-hidden="true">4.</strong> Develop with our ECS</a></li></ol>
-            </div>
-            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
-                <div class="sidebar-resize-indicator"></div>
-            </div>
-        </nav>
-
-        <!-- Track and set sidebar scroll position -->
-        <script>
-            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
-            sidebarScrollbox.addEventListener('click', function(e) {
-                if (e.target.tagName === 'A') {
-                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
-                }
-            }, { passive: true });
-            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
-            sessionStorage.removeItem('sidebar-scroll');
-            if (sidebarScrollTop) {
-                // preserve sidebar scroll position when navigating via links within sidebar
-                sidebarScrollbox.scrollTop = sidebarScrollTop;
-            } else {
-                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
-                var activeSection = document.querySelector('#sidebar .active');
-                if (activeSection) {
-                    activeSection.scrollIntoView({ block: 'center' });
-                }
-            }
-        </script>
+        <div id="sidebar" class="sidebar">
+            <ul class="chapter"><li class="affix"><a href="../../README.html">Introduction</a></li><li><a href="./build.html"><strong>1.</strong> Build Project</a></li><li><a href="./client/README.html"><strong>2.</strong> Client</a></li><li><a href="./server/README.html"><strong>3.</strong> Server</a></li><li><a href="./ecs.html"><strong>4.</strong> Develop with our ECS</a></li></ul>
+        </div>
 
         <div id="page-wrapper" class="page-wrapper">
 
-            <div class="page">
-                                <div id="menu-bar-hover-placeholder"></div>
-                <div id="menu-bar" class="menu-bar sticky">
+            <div class="page" tabindex="-1">
+                
+                <div id="menu-bar" class="menu-bar">
                     <div class="left-buttons">
-                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
-                            <i class="fa fa-bars"></i>
-                        </label>
-                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
-                            <i class="fa fa-paint-brush"></i>
-                        </button>
-                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
-                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
-                        </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
-                            <i class="fa fa-search"></i>
-                        </button>
+                        <i id="sidebar-toggle" class="fa fa-bars" title="Toggle sidebar"></i>
+                        <i id="theme-toggle" class="fa fa-paint-brush" title="Change theme"></i>
                     </div>
 
                     <h1 class="menu-title">R-Type documentation</h1>
 
                     <div class="right-buttons">
-                        <a href="print.html" title="Print this book" aria-label="Print this book">
-                            <i id="print-button" class="fa fa-print"></i>
+                        <a href="print.html">
+                            <i id="print-button" class="fa fa-print" title="Print this book"></i>
                         </a>
-
                     </div>
                 </div>
-
-                <div id="search-wrapper" class="hidden">
-                    <form id="searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
-                    </form>
-                    <div id="searchresults-outer" class="searchresults-outer hidden">
-                        <div id="searchresults-header" class="searchresults-header"></div>
-                        <ul id="searchresults">
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
-                <script>
-                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
-                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
-                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
-                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
-                    });
-                </script>
 
                 <div id="content" class="content">
-                    <main>
-                        <h1 id="r-type"><a class="header" href="#r-type">R-Type</a></h1>
-<h2 id="documentation"><a class="header" href="#documentation">Documentation</a></h2>
+                    <a class="header" href="print.html#r-type" id="r-type"><h1>R-Type</h1></a>
+<a class="header" href="print.html#documentation" id="documentation"><h2>Documentation</h2></a>
 <p>See the documentation <a href="https://manigillier.github.io/rtype">here</a>.</p>
-<h2 id="how-to-get-started"><a class="header" href="#how-to-get-started">How to get started</a></h2>
+<a class="header" href="print.html#how-to-get-started" id="how-to-get-started"><h2>How to get started</h2></a>
 <pre><code class="language-bash">make release
 </code></pre>
 <p>Two binaries will then be created :</p>
@@ -187,15 +99,15 @@
 </ul>
 <p><code>./r-type_client IP PORT [-d]</code>
 <code>./r-type_server -p PORT [-l TICKSPEED] [-d]</code></p>
-<h2 id="authors"><a class="header" href="#authors">Authors</a></h2>
+<a class="header" href="print.html#authors" id="authors"><h2>Authors</h2></a>
 <ul>
 <li>Mani Gillier</li>
 <li>KaitoMomota</li>
 <li>Hugo Poggetti</li>
 <li>Maxime Huet</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="build-project"><a class="header" href="#build-project">Build project</a></h1>
-<h2 id="dependencies"><a class="header" href="#dependencies">Dependencies</a></h2>
+<a class="header" href="print.html#build-project" id="build-project"><h1>Build project</h1></a>
+<a class="header" href="print.html#dependencies" id="dependencies"><h2>Dependencies</h2></a>
 <ul>
 <li>make</li>
 <li>cmake =&gt; 3.15</li>
@@ -203,57 +115,57 @@
 <li><a href="https://github.com/raysan5/raylib/wiki/raylib-dependencies">Raylib dependencies</a></li>
 <li>PThreads (POSIX threads)</li>
 </ul>
-<h2 id="package-manager"><a class="header" href="#package-manager">Package manager</a></h2>
+<a class="header" href="print.html#package-manager" id="package-manager"><h2>Package manager</h2></a>
 <ul>
 <li><a href="https://github.com/cpm-cmake/CPM.cmake">cmake cpm</a></li>
 </ul>
-<h2 id="packages-used"><a class="header" href="#packages-used">Packages used</a></h2>
+<a class="header" href="print.html#packages-used" id="packages-used"><h2>Packages used</h2></a>
 <ul>
 <li><a href="https://github.com/raysan5/raylib">raylib v5.5</a></li>
 </ul>
-<h2 id="build"><a class="header" href="#build">Build</a></h2>
+<a class="header" href="print.html#build" id="build"><h2>Build</h2></a>
 <pre><code class="language-bash"># build release
 make release
 
 # build debug version
 make debug
 </code></pre>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="client-documentation"><a class="header" href="#client-documentation">Client Documentation</a></h1>
-<h1 id="summary"><a class="header" href="#summary">Summary</a></h1>
+<a class="header" href="print.html#client-documentation" id="client-documentation"><h1>Client Documentation</h1></a>
+<a class="header" href="print.html#summary" id="summary"><h1>Summary</h1></a>
 <p>The client represent the playable part of the project.</p>
 <p>A client must connect to a given running server to work.</p>
 <p>It has a Graphical User Interface to allow a human to play the game.</p>
-<h1 id="architecture"><a class="header" href="#architecture">Architecture</a></h1>
+<a class="header" href="print.html#architecture" id="architecture"><h1>Architecture</h1></a>
 <p>The client is composed of two parts:</p>
 <ul>
-<li><a href="client/index.html#gui--logic">The GUI &amp; Logic</a><br />
+<li><a href="print.html#gui--logic">The GUI &amp; Logic</a><br />
 This is where all of the logic and rendering happen.</li>
-<li><a href="client/index.html#network">The Network</a><br />
+<li><a href="print.html#network">The Network</a><br />
 This is where all communications with the server happen.</li>
 </ul>
 <p>The client is not responsible to determine anything except for user inputs.<br />
 The position of the player is even determined by the server itself.</p>
-<h2 id="gui--logic"><a class="header" href="#gui--logic">Gui &amp; Logic</a></h2>
+<a class="header" href="print.html#gui--logic" id="gui--logic"><h2>Gui &amp; Logic</h2></a>
 <p>This part of a client is defined as a state machine.</p>
 <p>In can be in one of those states:</p>
 <ul>
-<li><a href="client/index.html#connection-state">Connection</a></li>
-<li><a href="client/index.html#in-lobby-state">Lobby</a></li>
-<li><a href="client/index.html#in-game-state">Game</a></li>
+<li><a href="print.html#connection-state">Connection</a></li>
+<li><a href="print.html#in-lobby-state">Lobby</a></li>
+<li><a href="print.html#in-game-state">Game</a></li>
 </ul>
-<h3 id="connection-state"><a class="header" href="#connection-state">Connection state</a></h3>
+<a class="header" href="print.html#connection-state" id="connection-state"><h3>Connection state</h3></a>
 <p>Inside the connection state, the client is preparing the connections with the server.<br />
 It first connect with a TCP socket, and then setups a UDP connection (and this is where the loading time arise).</p>
 <p>It is separated from the rest to forbid interaction while this crucial step is still processing.</p>
-<h3 id="in-lobby-state"><a class="header" href="#in-lobby-state">In lobby state</a></h3>
+<a class="header" href="print.html#in-lobby-state" id="in-lobby-state"><h3>In lobby state</h3></a>
 <p>When connected, you are added to a lobby.<br />
 This is where you wait for your friends to connect to join the game together.</p>
 <p>Inside the lobby, you have the possibility to request the start of the game, and force every player in the lobby to switch to the game state.</p>
-<h3 id="in-game-state"><a class="header" href="#in-game-state">In game state</a></h3>
+<a class="header" href="print.html#in-game-state" id="in-game-state"><h3>In game state</h3></a>
 <p>Finally, the real state. The one where you can play.</p>
 <p>This state starts with a loading time. This is unfortunate, as we wanted to have a dedicated state for loading all ressources before connecting to the game. It will be added in the future !</p>
 <p>Here you have the possibility to see other players, enemies, bullets and, of course, to interact and play the game with you controls.</p>
-<h3 id="composition-of-each-state"><a class="header" href="#composition-of-each-state">Composition of each state</a></h3>
+<a class="header" href="print.html#composition-of-each-state" id="composition-of-each-state"><h3>Composition of each state</h3></a>
 <p>We are using an Entity Component System to make the game work. Both rendering and logic parts are using this ECS.</p>
 <p>Given that, every state has it's own separated entities, components and systems.<br />
 For example, the game state has a system dedicated to showing a bullet on the screen, whilst the connecting state really don't have any bullets !</p>
@@ -266,7 +178,7 @@ There we enter the logic side, like managing player inputs, deleting entities, i
 We have responses to server requests via the networking interface in this part.</li>
 </ol>
 <p>Technically we do have a last state, the GAME OVER state, but it is really a very quick deconnection state, as we do not have a game over screen yet.</p>
-<h2 id="network"><a class="header" href="#network">Network</a></h2>
+<a class="header" href="print.html#network" id="network"><h2>Network</h2></a>
 <p>The client utilizes network in an extensive manner, as it needs it for almost everything !<br />
 Indeed, almost nothing is determined by the client itself for now, and it is uncapable of even computing the position of the player.<br />
 Thus, it needs to receive those informations from the server.</p>
@@ -280,7 +192,7 @@ For example, when a player is killed, or an enemy spawns.</li>
 For example, player and enemy positions, player inputs.</li>
 </ol>
 <p>The architecture with executors that totally abstracts differentiation between types of packet make it fairly easy to understand how to implement a reaction to a give packet.</p>
-<h2 id="managers"><a class="header" href="#managers">Managers</a></h2>
+<a class="header" href="print.html#managers" id="managers"><h2>Managers</h2></a>
 <ul>
 <li><strong>Client Manager</strong><br />
 The client itself is manager through a <code>ClientManager</code>.<br />
@@ -295,7 +207,7 @@ It serves as a cache to avoid loading the same sound file multiple times.</li>
 <li><strong>Texture Manager</strong><br />
 The Texture manager does the same thing as the sound manager, but adapted for images loaded as GPU textures.</li>
 </ul>
-<h1 id="graphical-library"><a class="header" href="#graphical-library">Graphical library</a></h1>
+<a class="header" href="print.html#graphical-library" id="graphical-library"><h1>Graphical library</h1></a>
 <p>For our graphical library, we chose <a href="https://www.raylib.com/">Raylib</a>.</p>
 <p>It offers multiple advantages compared to other libraries:</p>
 <ol>
@@ -321,11 +233,11 @@ The Texture manager does the same thing as the sound manager, but adapted for im
 <li>It is not really adapted to Object Oriented Programming.<br />
 Indeed, it is not at all constructed with classes, and rely solely on direct calls to global funtions.</li>
 </ul>
-<h1 id="diagrams"><a class="header" href="#diagrams">Diagrams</a></h1>
-<h2 id="client-architecture-diagram"><a class="header" href="#client-architecture-diagram">Client architecture diagram</a></h2>
-<p><img src="client/./arch.png" alt="Client architecture" /></p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="server"><a class="header" href="#server">Server</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="ecs-usage-guide"><a class="header" href="#ecs-usage-guide">ECS Usage Guide</a></h1>
+<a class="header" href="print.html#diagrams" id="diagrams"><h1>Diagrams</h1></a>
+<a class="header" href="print.html#client-architecture-diagram" id="client-architecture-diagram"><h2>Client architecture diagram</h2></a>
+<p><img src="./arch.png" alt="Client architecture" /></p>
+<a class="header" href="print.html#server" id="server"><h1>Server</h1></a>
+<a class="header" href="print.html#ecs-usage-guide" id="ecs-usage-guide"><h1>ECS Usage Guide</h1></a>
 <p>An Entity Component System works with 3 types :</p>
 <ul>
 <li>Entities</li>
@@ -338,7 +250,7 @@ It should define a single component out of a more complex set, representing an E
 <p>And a System is something that you would apply on all entities satisfying certain Components, to allow for modification, rendering, ...</p>
 <p>For example, if you have a component Position and Velocity, you could have a System to update the Position based on the Velocity, and a lot of very different entities could end up with those components and be moved by the same System.</p>
 <p>The goal is to separate every actions, and to maximize performances.</p>
-<h2 id="basic-usage"><a class="header" href="#basic-usage">Basic usage</a></h2>
+<a class="header" href="print.html#basic-usage" id="basic-usage"><h2>Basic usage</h2></a>
 <ol>
 <li>Define Components
 Components are simple data structures.</li>
@@ -357,10 +269,10 @@ Systems are functions that process components.</li>
                                SparseArray&lt;Velocity&gt;&gt; zipper)
 {
     for (auto&amp;&amp; [i, pos, vel] : zipper)
-        std::cerr &lt;&lt; i &lt;&lt; ": Position = { " &lt;&lt; pos.value().x &lt;&lt; ", "
-                  &lt;&lt; pos.value().y &lt;&lt; " }" &lt;&lt; std ::endl;
-        std::cerr &lt;&lt; i &lt;&lt; ": Velocity = { " &lt;&lt; vel-&gt;x &lt;&lt; ", "
-                  &lt;&lt; vel-&gt;y &lt;&lt; " }" &lt;&lt; std ::endl;
+        std::cerr &lt;&lt; i &lt;&lt; &quot;: Position = { &quot; &lt;&lt; pos.value().x &lt;&lt; &quot;, &quot;
+                  &lt;&lt; pos.value().y &lt;&lt; &quot; }&quot; &lt;&lt; std ::endl;
+        std::cerr &lt;&lt; i &lt;&lt; &quot;: Velocity = { &quot; &lt;&lt; vel-&gt;x &lt;&lt; &quot;, &quot;
+                  &lt;&lt; vel-&gt;y &lt;&lt; &quot; }&quot; &lt;&lt; std ::endl;
 }
 </code></pre>
 <ol start="3">
@@ -393,9 +305,9 @@ r.{render/update}();
 </ol>
 <pre><code class="language-cpp">r.kill_entity(player);
 </code></pre>
-<h2 id="complete-example"><a class="header" href="#complete-example">Complete Example</a></h2>
+<a class="header" href="print.html#complete-example" id="complete-example"><h2>Complete Example</h2></a>
 <p>See the file <code>ecs/ecs_exemple.cpp</code></p>
-<h2 id="iterating-over-components"><a class="header" href="#iterating-over-components">Iterating Over Components</a></h2>
+<a class="header" href="print.html#iterating-over-components" id="iterating-over-components"><h2>Iterating Over Components</h2></a>
 <p>Use zipper to iterate over multiple component arrays:</p>
 <pre><code class="language-cpp">
 // With index
@@ -403,76 +315,62 @@ for (auto&amp;&amp; [i, pos, vel] : containers::indexed_zipper(positions, veloci
     // i is the entity ID
 }
 </code></pre>
-<h2 id="passing-more-parameters-to-systems"><a class="header" href="#passing-more-parameters-to-systems">Passing more parameters to systems</a></h2>
+<a class="header" href="print.html#passing-more-parameters-to-systems" id="passing-more-parameters-to-systems"><h2>Passing more parameters to systems</h2></a>
 <p>You can simply add more parameters to systems when registering them.</p>
 <pre><code class="language-cpp">void system([[maybe_unused]] Registry &amp;r,
     [[maybe_unused]] containers::indexed_zipper&lt;SparseArray&lt;Position&gt;&gt; zipper,
     int bonus_parameter)
 {
-    std::cout &lt;&lt; "Int value=" &lt;&lt; bonus_parameter &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;Int value=&quot; &lt;&lt; bonus_parameter &lt;&lt; std::endl;
 }
 
 // Inside function to register systems
 registry.add_render_system&lt;Position&gt;(12); // 12 will be passed as bonus_parameter
 </code></pre>
 
-                    </main>
-
-                    <nav class="nav-wrapper" aria-label="Page navigation">
-                        <!-- Mobile navigation buttons -->
-
-
-                        <div style="clear: both"></div>
-                    </nav>
                 </div>
+
+                <!-- Mobile navigation buttons -->
+                
+
+                
+
             </div>
 
-            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+            
 
-            </nav>
+            
 
         </div>
 
-        <!-- Livereload script (if served using the cli tool) -->
-        <script>
-            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
-            const socket = new WebSocket(wsAddress);
-            socket.onmessage = function (event) {
-                if (event.data === "reload") {
-                    socket.close();
-                    location.reload();
-                }
-            };
 
-            window.onbeforeunload = function() {
-                socket.close();
+        <!-- Local fallback for Font Awesome -->
+        <script>
+            if ($(".fa").css("font-family") !== "FontAwesome") {
+                $('<link rel="stylesheet" type="text/css" href="_FontAwesome/css/font-awesome.css">').prependTo('head');
             }
         </script>
 
+        <!-- Livereload script (if served using the cli tool) -->
+        
 
+        
 
+        
+
+        
         <script>
-            window.playground_copyable = true;
+            $(document).ready(function() {
+                window.print();
+            })
         </script>
+        
 
-
-        <script src="elasticlunr.min.js"></script>
-        <script src="mark.min.js"></script>
-        <script src="searcher.js"></script>
-
-        <script src="clipboard.min.js"></script>
         <script src="highlight.js"></script>
         <script src="book.js"></script>
 
-        <!-- Custom JS scripts -->
+        <!-- Custom JS script -->
+        
 
-        <script>
-        window.addEventListener('load', function() {
-            window.setTimeout(window.print, 100);
-        });
-        </script>
-
-    </div>
     </body>
 </html>
