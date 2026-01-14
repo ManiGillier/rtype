@@ -13,8 +13,8 @@
 #include <iostream>
 #include <memory>
 
-Lobby::Lobby(ClientManager &cm, Registry &r, Sync &s)
-    : State(cm, r, s)
+Lobby::Lobby(ClientManager &cm, Registry &r, Sync &s, std::string code)
+    : State(cm, r, s), code(code)
 {}
 
 auto Lobby::init_systems() -> void
@@ -22,6 +22,8 @@ auto Lobby::init_systems() -> void
     std::cout << "Init systems" << std::endl;
     this->registry.reset_update_systems();
     this->registry.reset_render_systems();
+
+    this->clientManager.getNetworkManager().resetExecutors();
 
     this->registry.add_global_update_system
         (gameStart, std::ref(this->clientManager.getGui()),
